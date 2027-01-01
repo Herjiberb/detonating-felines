@@ -1,6 +1,23 @@
 import { DurableObject } from 'cloudflare:workers';
-const NAH_MS = 5000, IDLE_MS = 7200000;
+const NAH_MS = 2000, IDLE_MS = 7200000;
 const T = { df:['Detonating Feline',4], ub:['Unstrap Bomb',6], p:['Pass',4], n:['Nah',5], h:['Hurt',4], hm:['Help Me',4], fg:['Future Gaze',5], mm:['Mixy Mix',4], lc:['Lobster Cat',4], cc:['Cow Cat',4], bc:['Building Cat',4], hbc:['Hairy Buttcrack Cat',4], c:['Catorotac',4] };
+// Standard rules. The host's setup can change any of them; every value is clamped here.
+const BASE_RULES = { counts: Object.fromEntries(Object.entries(T).map(([k, v]) => [k, v[1]])), hand: 5, ub: 1, bombs: 'auto', extra: 0, nahMs: NAH_MS, peek: 3, spare: 2 };
+const int = (v, lo, hi, d) => Number.isFinite(+v) && v !== null && v !== '' ? Math.max(lo, Math.min(hi, Math.round(+v))) : d;
+function cleanSetup(s) {
+  const r = s?.rules || {}, m = s?.meta || {};
+  const ids = a => Array.isArray(a) ? a.filter(x => typeof x === 'string' && /^[a-z]{1,12}$/.test(x)).slice(0, 24) : [];
+  const counts = src => Object.fromEntries(Object.keys(T).filter(k => src?.[k] !== undefined).map(k => [k, int(src[k], 0, 20, BASE_RULES.counts[k])]));
+  const custom = {};
+  for (const k of ['hand', 'ub', 'extra', 'nahMs', 'peek', 'spare']) if (Number.isFinite(m.custom?.[k])) custom[k] = m.custom[k];
+  if (['auto', 'all'].includes(m.custom?.bombs)) custom.bombs = m.custom.bombs;
+  custom.counts = counts(m.custom?.counts);
+  return {
+    rules: { counts: { ...BASE_RULES.counts, ...counts(r.counts) }, hand: int(r.hand, 3, 10, 5), ub: int(r.ub, 0, 3, 1), bombs: r.bombs === 'all' ? 'all' : 'auto',
+      extra: int(r.extra, 0, 10, 0), nahMs: int(r.nahMs, 1500, 6000, NAH_MS), peek: int(r.peek, 1, 5, 3), spare: int(r.spare, 0, 20, 2) },
+    meta: { games: ids(m.games), exps: ids(m.exps), presets: ids(m.presets), custom }
+  };
+}
 const rnd = n => crypto.getRandomValues(new Uint32Array(1))[0] % n;
 const mix = a => { for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
@@ -68,7 +85,7 @@ export class Room extends DurableObject {
         hand: S.players[me].hand, note: S.players[me].note, flash: S.flash, log: S.log,
         deckN: S.deck?.length || 0, bombs: S.deck?.filter(c => c.k === 'df').length || 0, disc: S.disc || [],
         pend: P && { by: P.by, last: P.last, target: P.target, kind: P.kind, nahs: P.nahs, want: P.want, id: P.id },
-        left: S.phase === 'nah' ? Math.max(0, S.until - Date.now()) : 0, nahMs: NAH_MS,
+        left: S.phase === 'nah' ? Math.max(0, S.until - Date.now()) : 0, nahMs: this.rules().nahMs, setup: S.setup || null,
         peek: S.peek?.p === me ? S.peek.cards : null,
         drawn: S.phase === 'boom' || S.phase === 'end' ? S.drawn : null
       }));
@@ -76,12 +93,12 @@ export class Room extends DurableObject {
   }
 
   async webSocketMessage(ws, raw) {
-    if (typeof raw !== 'string' || raw.length > 500 || !this.S) return;
+    if (typeof raw !== 'string' || raw.length > 3000 || !this.S) return;
     let m; try { m = JSON.parse(raw); } catch { return; }
     const me = this.S.players.findIndex(p => p.token === ws.deserializeAttachment()?.t);
     if (me < 0 || !this.act(me, m, ws)) return;
     if (this.S.phase === 'nah' && (m.t === 'play' || m.t === 'nah')) {
-      this.S.until = Date.now() + NAH_MS;
+      this.S.until = Date.now() + this.rules().nahMs;
       await this.ctx.storage.setAlarm(this.S.until);
     }
     await this.save();
@@ -95,6 +112,7 @@ export class Room extends DurableObject {
     await this.save();
   }
 
+  rules() { return this.S.setup?.rules || BASE_RULES; }
   say(s, boom) { const S = this.S; S.log = [s, ...S.log].slice(0, 12); if (boom) S.flash = { id: ++S.seq, text: s }; }
   note(i, s) { this.S.players[i].note = { id: ++this.S.seq, text: s }; }
   next() { const S = this.S; do S.turn = (S.turn + 1) % S.players.length; while (!S.players[S.turn].alive); S.turns = 1; S.hit = false; }
@@ -107,13 +125,20 @@ export class Room extends DurableObject {
     this.say(`💥 ${p.name} exploded!`, true);
   }
   deal() {
-    const S = this.S;
-    let id = 0; const d = {};
-    for (const k in T) d[k] = mix(Array.from({ length: T[k][1] }, (_, i) => ({ k, i: i + 1, id: ++id, s: 1 + rnd(1e9) })));
-    let deck = mix(Object.keys(T).filter(k => k !== 'df' && k !== 'ub').flatMap(k => d[k]));
-    for (const p of S.players) { p.alive = true; p.note = null; p.hand = [d.ub.pop(), ...deck.splice(-7)]; }
-    S.deck = mix(deck.concat(d.ub, d.df.slice(0, S.players.length - 1)));
-    Object.assign(S, { disc: [], turn: rnd(S.players.length), turns: 1, hit: false, phase: 'turn', pend: null, peek: null, drawn: null, flash: null, log: ['Cards dealt.'] });
+    const S = this.S, R = this.rules(), n = S.players.length;
+    let id = 0;
+    // Extra copies reuse the artwork and jokes of the originals
+    const make = (k, count) => mix(Array.from({ length: count }, (_, i) => ({ k, i: i % T[k][1] + 1, id: ++id, s: 1 + rnd(1e9) })));
+    let deck = mix(Object.keys(T).filter(k => k !== 'df' && k !== 'ub').flatMap(k => make(k, R.counts[k])));
+    const size = Math.min(R.hand, Math.floor(deck.length / n));
+    // Spare Unstraps in the draw pile: always 2 unless the setup says otherwise. 20 means "All Unstraps In".
+    const want = R.spare ?? 2, spare = want >= 20 ? Math.max(2, R.counts.ub - n * R.ub) : want;
+    const ubs = make('ub', n * R.ub + spare);
+    // There are always enough Felines to leave one survivor
+    const bombs = R.bombs === 'all' ? Math.max(n - 1, R.counts.df + R.extra) : n - 1 + R.extra;
+    for (const p of S.players) { p.alive = true; p.note = null; p.hand = [...ubs.splice(0, R.ub), ...deck.splice(deck.length - size, size)]; }
+    S.deck = mix(deck.concat(ubs, make('df', bombs)));
+    Object.assign(S, { disc: [], turn: rnd(n), turns: 1, hit: false, phase: 'turn', pend: null, peek: null, drawn: null, flash: null, log: ['Cards dealt.'] });
   }
   give(from, to, idx) {
     const S = this.S, c = S.players[from].hand.splice(idx, 1)[0];
@@ -128,6 +153,10 @@ export class Room extends DurableObject {
     const mine = S.turn === i && p.alive;
     if (m.t === 'leave' && (S.phase === 'lobby' || S.phase === 'end')) {
       S.players.splice(i, 1); S.phase = 'lobby'; ws.serializeAttachment(null); ws.close(1000, 'left'); return true;
+    }
+    if (m.t === 'setup') {
+      if (i !== host || !['lobby', 'end'].includes(S.phase)) return false;
+      S.setup = cleanSetup(m.setup); return true;
     }
     if (m.t === 'start') {
       if (i !== host || !['lobby', 'end'].includes(S.phase)) return false;
@@ -206,7 +235,7 @@ export class Room extends DurableObject {
     if (k === 'p') this.endOne();
     if (k === 'h') { const n = S.hit ? S.turns + 2 : 2; this.next(); S.turns = n; S.hit = true; }
     if (k === 'mm') { mix(S.deck); this.say('Deck mixed'); }
-    if (k === 'fg') S.peek = { p: S.turn, cards: S.deck.slice(-3).reverse() };
+    if (k === 'fg') S.peek = { p: S.turn, cards: S.deck.slice(-this.rules().peek).reverse() };
     if (k === 'hm' && v.alive && v.hand.length) S.phase = 'give';
     if (k === 'pair' && v.alive && v.hand.length) { mix(v.hand); S.phase = 'pick'; }
     if (k === 'trio') {
