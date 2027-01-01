@@ -117,7 +117,12 @@ function connect(room,name,create){
   tries=0;making=0;ls.set('df-sess',JSON.stringify(sess));apply(m)};
  s.onclose=()=>{if(!sess)return;if(tries++<6){if(G)toast('Reconnecting…');retry=setTimeout(()=>connect(room,name,create&&!G),Math.min(8000,600*2**tries))}else{toast('Connection lost. Tap Menu or reload.');if(!G)leave()}}}
 const host=()=>connect(String(100+rnd(900)),sess?.name||myName(),true);
-const myName=()=>{const n=($('#name')?.value||ls.get('df-name')||'').trim()||'Player '+(1+rnd(99));ls.set('df-name',n);return n};
+// Random default player names are built from one head, one tail, and a number.
+const PLAYER_NAME_HEADS=['Snuffle','Gotham','Dumpster','Waffle','Goblin','Crusty','Turbo','Boggle','Noodle','Grumpy','Muffin','Feral','Soggy','Fumble','Pickle','Wobble','Captain','Unpaid','Swamp','Cursed','Panic','Banana','Mildly','Parking','Professor','Drippy','Boneless','Microwave','Gobsmacked','Spaghetti','Suspicious','Rotisserie','Aggressive','Discount','Illegal','Moldy','Yeehaw','Quantum','Shrekish','Beefy','Unlicensed','Fermented','Dingus','Crumbly','Majestic','Rabid','Honked','Stinky','Wiggly','Certified'];
+const PLAYER_NAME_TAILS=['Bumpkins','Gremlin','McNugget','Wombat','Pancake','Biscuit','Toaster','Bumblebee','Turnip','Goose','Raccoon','Sidequest','Bonk','Pigeon','Lawnchair','Mushroom','Potato','Breadstick','Sausage','Squirrel','Mongoose','Crouton','Penis','Meatball','Dingdong','Yapper','Fartknocker','Noodlebrain','Clownshoe','Trashcan','Picklejar','Cheeseball','Gobstopper','Hamster','Cabbage','Waffleiron','TaterTot','Sogmonster','Bonkers','Chimichanga','Lemur','Sasquatch','Yokel','Bozo','Goober','Nincompoop','Muppet','Mudpuppy','Cornchip','Spork'];
+const randomPlayerName=()=>PLAYER_NAME_HEADS[rnd(PLAYER_NAME_HEADS.length)]+PLAYER_NAME_TAILS[rnd(PLAYER_NAME_TAILS.length)]+(10+rnd(90));
+const defaultPlayerName=()=>{const saved=(ls.get('df-name')||'').trim();if(saved&&!/^Player\s+\d+$/i.test(saved))return saved;const n=randomPlayerName();ls.set('df-name',n);return n};
+const myName=()=>{const n=($('#name')?.value||'').trim()||defaultPlayerName();ls.set('df-name',n);return n};
 function leave(){clearTimeout(retry);if(sock){sock.onclose=sock.onmessage=null;sock.close()}sock=G=sess=null;tries=0;ls.del('df-sess');close_();render()}
 function apply(m){const was=G;G=m;until=Date.now()+m.left;
  if(!was||was.phase!=m.phase||was.turn!=m.turn){U={sel:[],form:{}};close_()}
@@ -131,8 +136,8 @@ const canNah=()=>G?.phase=='nah'&&G.pend.last!=G.me&&G.players[G.me].alive&&G.ha
 const ORDER=Object.keys(T);
 const kindOf=cs=>{const n=new Set(cs.map(c=>c.k)).size;if(cs.length==1)return['p','h','hm','fg','mm'].includes(cs[0].k)?cs[0].k:null;if(cs.length<4&&n==1)return cs.length==2?'pair':'trio';return cs.length==5&&n==5&&G.disc.some(c=>c.k!='df')?'five':null};
 const picked=()=>G.hand.filter(c=>U.sel.includes(c.id));
-function home(){const code=(new URLSearchParams(location.search).get('room')||'').slice(0,3);
- app.innerHTML=`<div class="home"><h1>Detonating Felines</h1><input id="name" maxlength="14" placeholder="Your name" aria-label="Your name" value="${esc(ls.get('df-name')||'')}">${btn('create','Create room','go')}<input id="code" inputmode="numeric" maxlength="3" placeholder="3-digit code" aria-label="Room code" value="${esc(code)}">${btn('join','Join room')}${btn('menu','Cards and art','alt')}</div>`}
+function home(){const code=(new URLSearchParams(location.search).get('room')||'').slice(0,3),name=defaultPlayerName();
+ app.innerHTML=`<div class="home"><h1>Detonating Felines</h1><input id="name" maxlength="20" placeholder="Your name" aria-label="Your name" value="${esc(name)}">${btn('create','Create room','go')}<input id="code" inputmode="numeric" maxlength="3" placeholder="3-digit code" aria-label="Room code" value="${esc(code)}">${btn('join','Join room')}${btn('menu','Cards and art','alt')}</div>`}
 function render(){
  if(!G){if(!sess)home();else app.innerHTML='<div class="home"><h2>Connecting…</h2></div>';return}
  const sx=$('.hand')?.scrollLeft||0,me=G.players[G.me],top=`<div class="top-bar"><span>Room <b>${G.room}</b></span>${G.phase=='lobby'?'':`<span class="sub">${G.deckN} left, ${Math.round(G.bombs/G.deckN*100)||0}% boom</span>`}${btn('menu','Menu','alt')}</div>`;
