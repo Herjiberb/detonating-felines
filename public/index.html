@@ -81,7 +81,7 @@ const mix=a=>{for(let i=a.length-1;i>0;i--){let j=rnd(i+1);[a[i],a[j]]=[a[j],a[i
 const icon=k=>`<svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="${T[k][3]}"/></svg>`;
 const missing=new Set();
 // Static card artwork lives in the repository's public folder.
-const CARD_ART_PATH='public/detonating-felines/card/';
+const CARD_ART_PATH='detonating-felines/';
 const img=n=>!art[n]&&missing.has(n)?'':`<img alt="" draggable="false" src="${art[n]||CARD_ART_PATH+n+'.png'}" onerror="missing.add('${n}');this.remove()">`;
 const worn=new Map();
 function wear(s){if(worn.has(s))return worn.get(s);let n=(s*48271+9973)%2147483647;const r=()=>(n=n*16807%2147483647)/2147483647;for(let i=0;i<5;i++)r();
