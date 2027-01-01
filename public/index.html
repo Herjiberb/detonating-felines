@@ -80,7 +80,9 @@ const esc=s=>String(s).replace(/[&<>"]/g,m=>`&#${m.charCodeAt(0)};`),rnd=n=>Math
 const mix=a=>{for(let i=a.length-1;i>0;i--){let j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 const icon=k=>`<svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="${T[k][3]}"/></svg>`;
 const missing=new Set();
-const img=n=>!art[n]&&missing.has(n)?'':`<img alt="" draggable="false" src="${art[n]||n+'.png'}" onerror="missing.add('${n}');this.remove()">`;
+// Static card artwork lives in the repository's public folder.
+const CARD_ART_PATH='public/detonating-felines/card/';
+const img=n=>!art[n]&&missing.has(n)?'':`<img alt="" draggable="false" src="${art[n]||CARD_ART_PATH+n+'.png'}" onerror="missing.add('${n}');this.remove()">`;
 const worn=new Map();
 function wear(s){if(worn.has(s))return worn.get(s);let n=(s*48271+9973)%2147483647;const r=()=>(n=n*16807%2147483647)/2147483647;for(let i=0;i<5;i++)r();
  const W=300,H=420,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');
@@ -98,7 +100,7 @@ function wear(s){if(worn.has(s))return worn.get(s);let n=(s*48271+9973)%21474836
  const rad=()=>(4.5+r()*3).toFixed(1)+'cqw';
  const out={clip:`border-radius:${rad()} ${rad()} ${rad()} ${rad()}`,marks:`<div class="wear" style="background-image:url(${cv.toDataURL()})"></div>`};worn.set(s,out);return out}
 function card(c,cls='',a=''){const t=T[c.k],w=wear(c.s),cat=CAT.includes(c.k);
- return`<div class="card ${cls}" tabindex="0" role="button" ${a}><div class="face" style="--c:${t[2]};${w.clip}"><div class="top"><span class="badge">${icon(c.k)}</span><h3 class="nm">${t[0]}</h3></div><div class="art">${icon(c.k)}${img(c.k=='df'?'dk'+c.i:c.k+(cat?1:c.i))}</div><div class="haz"></div><div class="tag">${t[4]}<i>${t[5][(c.i-1)%t[5].length]}</i></div>${w.marks}</div></div>`}
+ return`<div class="card ${cls}" tabindex="0" role="button" ${a}><div class="face" style="--c:${t[2]};${w.clip}"><div class="top"><span class="badge">${icon(c.k)}</span><h3 class="nm">${t[0]}</h3></div><div class="art">${icon(c.k)}${img(c.k=='df'?'df'+c.i:c.k+(cat?1:c.i))}</div><div class="haz"></div><div class="tag">${t[4]}<i>${t[5][(c.i-1)%t[5].length]}</i></div>${w.marks}</div></div>`}
 const back=(s=7,cls='',a='')=>{const w=wear(s);return`<div class="card ${cls}" ${a}><div class="face back" style="${w.clip}"><h3 class="nm">DETONATING<br>FELINES</h3>${img('back')}${w.marks}</div></div>`};
 let G=null,sock=null,U={sel:[],form:{}},sess=null,tries=0,retry=0,making=0,seenNote=0,seenFlash=0,seenPend='',until=0;
 const ls={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}},del:k=>{try{localStorage.removeItem(k)}catch{}}};
@@ -213,8 +215,8 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-a]')?.data
  if(c=='set')modal(`${box(id,'','big')}<h2>Expansions for ${BASE[id][0]}</h2><div class="sets">${Object.keys(EXP).map(k=>box(k,`exp:${k}`)).join('')}</div>`+btn('sets','All games','alt'));
  if(c=='exp')modal(box(id,'','big')+'<p>Works with each base game. Not available yet.</p>'+btn('sets','All games','alt'))});
 // Card art is saved in IndexedDB, so it survives reloads and every screen reads the saved copy
-const NAMES=['back',...Object.keys({...BASE,...EXP}).map(k=>'box_'+k),...Object.keys(T).flatMap(k=>CAT.includes(k)?[k+1]:Array.from({length:T[k][1]},(_,i)=>(k=='df'?'dk':k)+(i+1)))];
-const artName=file=>{const n=file.toLowerCase().replace(/\.\w+$/,'').replace(/\s*\(\d+\)$/,'').replace(/\.png$/,'').trim().replace(/^(d|df|dk)(?=[1-4]$)/,'dk');return CAT.includes(n)?n+1:n};
+const NAMES=['back',...Object.keys({...BASE,...EXP}).map(k=>'box_'+k),...Object.keys(T).flatMap(k=>CAT.includes(k)?[k+1]:Array.from({length:T[k][1]},(_,i)=>(k=='df'?'df':k)+(i+1)))];
+const artName=file=>{const n=file.toLowerCase().replace(/\.\w+$/,'').replace(/\s*\(\d+\)$/,'').replace(/\.png$/,'').trim().replace(/^d(?=[1-4]$)/,'df');return CAT.includes(n)?n+1:n};
 let dbp;const db=()=>dbp||(dbp=new Promise((ok,no)=>{const q=indexedDB.open('detonating-felines',1);q.onupgradeneeded=()=>q.result.createObjectStore('art');q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)}));
 const store=async(mode,fn)=>{const d=await db();return new Promise((ok,no)=>{const t=d.transaction('art',mode),out=fn(t.objectStore('art'));t.oncomplete=()=>ok(out);t.onerror=t.onabort=()=>no(t.error)})};
 const use=(n,blob)=>{art[n]=URL.createObjectURL(blob)};
