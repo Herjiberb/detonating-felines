@@ -39,11 +39,35 @@ input{font:inherit;font-size:max(18px,1.25em);width:100%;min-height:2.6em;text-a
 .short .table{display:grid;grid-template-columns:auto minmax(0,auto);justify-content:center;align-content:safe center;align-items:center;gap:4px 18px}.short .table>.pair,.short .table>.grid{grid-column:1;grid-row:1/span 4}.short .table>:not(.pair,.grid){grid-column:2}.short .table>:only-child{grid-column:1/-1}.short .placer{width:min(440px,52vw);gap:4px}.short .placer .spot{font-size:1em}.short .placer button{min-height:2em}.short .track{height:2.4em}.short .ends{display:none}
 .ends{display:flex;justify-content:space-between;font-size:.8em;opacity:.8;padding:0 3.4em}.quick{display:flex;gap:6px}.quick button{flex:1}
 #ov{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:safe center;gap:10px;padding:16px;overflow:auto;z-index:7;text-align:center;background:#100303f2}#ov>*{flex-shrink:0;max-width:100%}.list{display:grid;gap:10px;width:min(420px,100%)}
+h1.title{text-shadow:none;width:100%;margin:.1em 0}h1.title svg{display:block;width:100%;max-height:26vh;margin:auto;overflow:visible;filter:drop-shadow(0 3px 0 #6d1008) drop-shadow(0 7px 8px #000c)}h1.title text{font:400 62px Felinus,Impact,sans-serif;fill:var(--haz);text-anchor:middle}
 .home{margin:auto;width:min(400px,100%);display:flex;flex-direction:column;gap:12px}
 #toast{position:fixed;top:calc(64px + env(safe-area-inset-top));left:50%;translate:-50% 0;background:var(--paper);color:var(--ink);padding:10px 16px;border-radius:10px;font-weight:700;z-index:9;pointer-events:none;width:max-content;max-width:92%;opacity:0;box-shadow:0 8px 20px #0008}#toast.show{opacity:1}
 .glare{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:3}
-.fx{position:fixed;left:0;top:0;pointer-events:none;z-index:10;border-radius:50%}.stamp{position:fixed;left:50%;top:38%;translate:-50% -50%;pointer-events:none;z-index:10;font:400 clamp(70px,22vw,190px)/1 Felinus,Impact,sans-serif;color:#fff;text-shadow:0 6px 0 #b3200f,0 12px 30px #000}
+.stamp{position:fixed;left:50%;top:38%;translate:-50% -50%;pointer-events:none;z-index:10;font:400 clamp(70px,22vw,190px)/1 Felinus,Impact,sans-serif;color:#fff;text-shadow:0 6px 0 #b3200f,0 12px 30px #000}
 #boomfx{position:fixed;inset:0;pointer-events:none;z-index:8}
+h3{margin:14px 0 8px;font-size:1.15em;color:var(--haz);text-align:left}h3 small{font-weight:400;color:#cfc7b6;font-size:.72em;margin-left:6px}.note{margin:8px 0;font-size:.9em;opacity:.85;text-align:left}
+button.mode{display:flex;align-items:center;gap:10px;text-align:left;font-family:system-ui,sans-serif;font-size:1em;padding:.6em .7em;background:linear-gradient(120deg,#4a1010,#2b2e26 60%,#4a3a05);color:#f3ead8;border:2px solid var(--haz);box-shadow:0 0 18px #e9b82455,0 5px 12px #000a;flex:none;width:min(460px,100%)}
+.mode .what{flex:1;min-width:0;display:block}.mode small{display:block;font-size:.72em;color:var(--haz);font-weight:700}.mode b,.mode i{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mode i{font-size:.8em;opacity:.85}.mode em{font-style:normal;font-weight:700;color:var(--haz);font-size:.9em}
+.fan{display:flex;flex:none;padding-left:8px}.fan u{width:30px;height:42px;margin-left:-8px;border-radius:5px;border:2px solid #1b1812;background:var(--c);display:grid;place-items:center;rotate:-7deg}.fan u+u{rotate:6deg}.fan svg{width:18px;fill:#fffc}
+.table.lobby,.short .table.lobby{display:flex}.short .table.lobby{flex-direction:row;flex-wrap:wrap;align-content:center}
+#ov.lab{justify-content:flex-start;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);gap:0;background:radial-gradient(ellipse at 50% 0,#4a0d0d,#140606 55%,#0b0909)}
+.lab-head,.tabs,.lab-foot,#ov.lab>.lab-body{width:min(1000px,100%);padding:6px 12px}
+.lab-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.lab-head h2{margin:0;font-size:1.5em;color:var(--haz);text-align:left}.lab-head button{min-height:44px;font-size:17px}
+.tabs{display:flex;gap:6px}.tabs button{flex:1;min-width:0;min-height:44px;font-size:16px;padding:4px}
+#ov.lab>.lab-body{flex:1 1 0;min-height:0;overflow:auto;padding-bottom:16px}
+.shelf{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding-top:6px}
+.slot{display:flex;flex-direction:column;gap:6px;align-items:center}.slot .card{transition:opacity .2s,filter .2s;opacity:.55}.slot.on .card{opacity:1;filter:drop-shadow(0 0 4px var(--haz)) drop-shadow(0 0 12px var(--c))}.slot.na{opacity:.4}
+.slot .flag{font-size:12px;padding:2px 8px;border-radius:9px;background:#0009;border:1px solid #fff3}.slot.on .flag{background:var(--haz);color:var(--ink);font-weight:700}.slot button{min-height:38px;font-size:15px;width:100%;padding:2px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+button.tile{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:4px;text-align:left;font-family:system-ui,sans-serif;font-size:1em;padding:10px;color:#f3ead8;background:linear-gradient(150deg,var(--c),#1d1a16 85%);border:2px solid #fff2;box-shadow:0 4px 10px #0008;opacity:.82}
+button.tile.on{opacity:1;border-color:var(--haz);box-shadow:0 0 0 2px var(--haz),0 0 20px var(--c)}button.tile:disabled{opacity:.5;filter:none}button.tile.on:disabled{opacity:.95}
+.tile b{font-size:1.05em}.tile em{font-style:normal;font-size:.7em;background:var(--haz);color:var(--ink);border-radius:5px;padding:1px 5px;vertical-align:middle}.tile span{font-size:.82em;line-height:1.3;opacity:.92}
+.steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}.step{display:flex;align-items:center;gap:8px;background:#0007;border:2px solid transparent;border-radius:10px;padding:6px 8px;text-align:left}.step span{flex:1}.step b{min-width:2.2em;text-align:center;font-size:1.2em}.step small{display:block;font-size:.75em;color:var(--haz);line-height:1.2}button.wideb.changed{border:2px solid var(--haz);color:var(--haz)}.step.changed{border-color:var(--haz);background:#4a3a0577}
+.step button{min-height:40px;width:44px;padding:0;font-family:system-ui,sans-serif;font-weight:700}button.wideb{display:block;width:100%;margin-top:10px;font-family:system-ui,sans-serif;font-size:1em}
+.saver{display:flex;gap:8px}.saver input{flex:1;min-width:0}.saver button{flex:none}.saved{display:flex;gap:8px;align-items:center;background:#0007;border-radius:10px;padding:8px;margin-bottom:8px;text-align:left}.saved span{flex:1;min-width:0}.saved small{display:block;opacity:.8}.saved button{min-height:40px;font-size:15px;padding:4px 10px}
+.mode i{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.25}
+@media(max-height:520px){.lab-head h2{font-size:1.1em}.lab-head,.tabs,.lab-foot{padding-top:3px;padding-bottom:3px}.lab-head button,.tabs button,.lab-foot>button{min-height:32px;font-size:14px}#ov.lab h3{margin:4px 0}.stats b{font-size:15px;display:inline;margin-right:3px}.lab-foot .meter{display:none}}
+.lab-foot{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;background:#000b;border-top:2px solid #6c705f}.lab-foot>button{min-height:40px;font-size:15px;padding:2px 10px}.stats{flex:1;display:flex;justify-content:space-around;font-size:12px}.stats b{display:block;font-size:19px;color:var(--haz)}.meter{width:100%;height:6px;background:#fff2;border-radius:3px;overflow:hidden}.meter u{display:block;height:100%;background:linear-gradient(90deg,#e9b824,#ff3b14);transform-origin:left;transition:transform .35s}
 .sets{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;width:min(780px,100%)}
 @font-face{font-family:Felinus;src:url(data:font/woff;base64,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)}
 </style></head><body><canvas id="sky" aria-hidden="true"></canvas><main id="app"></main><div id="ov"></div><div id="toast" role="status"></div><canvas id="boomfx"></canvas><input type="file" id="up" multiple accept="image/*" hidden>
@@ -124,8 +148,11 @@ function apply(m){const was=G;G=m;until=Date.now()+m.left;
  if(was&&m.phase=='turn'&&m.turn==m.me&&(was.turn!=m.me||was.phase=='lobby'))navigator.vibrate?.(60);
  if(m.note&&m.note.id>seenNote){seenNote=m.note.id;if(was)toast(m.note.text)}
  if(m.flash&&m.flash.id>seenFlash){seenFlash=m.flash.id;if(was){toast(m.flash.text);burst(120);anim(app,[0,-9,8,-6,5,-2,0].map(x=>({transform:`translateX(${x}px)`})),{duration:450})}}
+ // A new room takes the host's own setup
+ if(m.phase=='lobby'&&m.me==m.host&&m.setup===null)pushSetup(myCfg());
  const pk=m.phase=='nah'?m.pend.id+':'+m.pend.nahs:'';if(pk&&pk!=seenPend&&canNah()){close_();navigator.vibrate?.([40,40,40])}seenPend=pk;
  render();
+ if(labOpen()&&(!was||JSON.stringify([was.players.length,was.host,was.setup])!=JSON.stringify([m.players.length,m.host,m.setup]))){LAB.n=clamp(m.players.length,2,5);if(canEdit()&&was?.host!=m.host)LAB.cfg=roomCfg();if(!$('#savename')||document.activeElement!=$('#savename'))drawLab()}
  const topId=m.disc.at(-1)?.id;if(was&&topId&&was.disc.at(-1)?.id!=topId)landed(topId);
  if(was&&m.phase=='nah'&&m.pend.nahs>(was.pend?.id==m.pend.id?was.pend.nahs:0))stamp();
  if(was&&m.phase=='turn'&&m.turn==m.me&&was.turn!=m.me)anim($('.table .status'),[{transform:'scale(.6)',opacity:0},{transform:'scale(1.15)',opacity:1},{transform:'scale(1)'}],{duration:450})}
@@ -134,7 +161,7 @@ const ORDER=Object.keys(T);
 const kindOf=cs=>{const n=new Set(cs.map(c=>c.k)).size;if(cs.length==1)return['p','h','hm','fg','mm'].includes(cs[0].k)?cs[0].k:null;if(cs.length<4&&n==1)return cs.length==2?'pair':'trio';return cs.length==5&&n==5&&G.disc.some(c=>c.k!='df')?'five':null};
 const picked=()=>G.hand.filter(c=>U.sel.includes(c.id));
 function home(){const code=(new URLSearchParams(location.search).get('room')||'').slice(0,3),name=defaultPlayerName();
- app.innerHTML=`<div class="home"><h1>Detonating Felines</h1><input id="name" maxlength="20" placeholder="Your name" aria-label="Your name" value="${esc(name)}">${btn('create','Create room','go')}<input id="code" inputmode="numeric" maxlength="3" placeholder="3-digit code" aria-label="Room code" value="${esc(code)}">${btn('join','Join room')}${btn('menu','Cards and art','alt')}</div>`;app.style.overflowY='auto'}
+ app.innerHTML=`<div class="home"><h1 class="title" aria-label="Detonating Felines"><svg viewBox="0 0 400 132" aria-hidden="true"><text x="200" y="56" textLength="350" lengthAdjust="spacingAndGlyphs">DETONAT<tspan dx="-9">I</tspan><tspan dx="-9">NG</tspan></text><text x="200" y="118" textLength="240" lengthAdjust="spacingAndGlyphs">FEL<tspan dx="-9">I</tspan><tspan dx="-9">NES</tspan></text></svg></h1><input id="name" maxlength="20" placeholder="Your name" aria-label="Your name" value="${esc(name)}">${banner()}${btn('create','Create room','go')}<input id="code" inputmode="numeric" maxlength="3" placeholder="3-digit code" aria-label="Room code" value="${esc(code)}">${btn('join','Join room')}${btn('menu','Cards and art','alt')}</div>`;app.style.overflowY='auto'}
 // Layout and motion: every size is worked out from the visible screen, so nothing gets pushed off it
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
 const anim=(el,frames,o)=>calm.matches||!el?null:el.animate(frames,o);
@@ -154,7 +181,7 @@ function fit(){
   const step=n>1?clamp((hand.clientWidth-26-w)/(n-1),w*.46,w+8):w;
   cs.forEach((c,i)=>{size(c,w);c.style.marginLeft=(i?step-w:0)+'px';c.style.translate=c.classList.contains('sel')?'0 -14px':''})}
  const t=$('.table');
- if(t){const code=t.querySelector('.code');if(code)code.style.fontSize=clamp(Math.min(H*.15,W*.24),44,190)+'px';
+ if(t){const code=t.querySelector('.code');if(code)code.style.fontSize=clamp(Math.min(H*.1,W*.22),40,150)+'px';
   const box=t.querySelector('.pair,.grid');
   if(box){const cs=[...box.children],kids=[...t.children],gap=8;box.style.display=box.style.width='';
    // Short screens put the cards beside the text instead of above it
@@ -167,6 +194,7 @@ function fit(){
 function fitOverlay(){
  if(ov.style.display=='none'||!ov.style.display)return;
  const{W,H,wide}=screenSize(),room=Math.min(W-32,1100);
+ const bd=ov.querySelector('.lab-body');if(bd){const w=Math.floor(clamp(Math.min((bd.clientWidth-44)/3,(bd.clientHeight-118)/1.4),64,wide?180:160));bd.querySelectorAll('.slot').forEach(s=>{s.style.width=w+'px';size(s.querySelector('.card'),w)})}
  const big=ov.querySelector(':scope>.card');if(big)size(big,clamp(Math.min(W*.8,(H-210)/1.4),150,440));
  ov.querySelectorAll('.grid,.sets').forEach(g=>{const sets=g.classList.contains('sets'),cols=sets?3:clamp(Math.floor(room/(wide?200:120)),3,6);
   const w=Math.floor(Math.min((Math.min(room,sets?780:1100)-(cols-1)*10)/cols,wide?220:200));
@@ -225,10 +253,6 @@ document.addEventListener('pointerout',e=>{const to=e.relatedTarget,left=s=>{con
  const chip=left('.chip');if(chip)move(chip,'translate','')});
 document.addEventListener('pointermove',e=>{const c=e.target.closest?.('.card');if(c&&(e.pointerType=='mouse'||tilted==c))tilt(c,e);
  const b=e.pointerType=='mouse'&&e.target.closest?.('button');if(b&&!b.disabled&&!calm.matches)magnet(b,e)});
-function particle(x,y,css,frames,ms){if(calm.matches)return;const d=document.createElement('div');d.className='fx';d.style.cssText=css;document.body.append(d);
- d.animate(frames.map(f=>({...f,transform:`translate(${x+(f.x||0)}px,${y+(f.y||0)}px) translate(-50%,-50%) scale(${f.s??1})`})),{duration:ms,easing:'cubic-bezier(.15,.7,.3,1)',fill:'forwards'}).onfinish=()=>d.remove()}
-const ring=(x,y,col,to=90)=>particle(x,y,`width:${to}px;height:${to}px;border:3px solid ${col};box-shadow:0 0 14px ${col}`,[{s:.1,opacity:1},{s:1,opacity:0}],420);
-const sparks=(x,y,col,n=12,far=60)=>{for(let i=0;i<n;i++){const a=i/n*6.283+Math.random()*.5,d=far*(.5+Math.random()*.7),z=4+rnd(6);particle(x,y,`width:${z}px;height:${z}px;background:${i%3?col:'#ffe38a'};box-shadow:0 0 8px ${col}`,[{s:1,opacity:1},{x:Math.cos(a)*d,y:Math.sin(a)*d+18,s:.2,opacity:0}],500+rnd(250))}};
 // Every press gives: squash, ripple, and sparks in the card's own colour
 document.addEventListener('pointerdown',e=>{const c=e.target.closest('.card'),b=e.target.closest('button');
  if(c){tilt(c,e);const col=c.querySelector('.face')?.style.getPropertyValue('--c')||'#e9b824';ring(e.clientX,e.clientY,col,80);
@@ -240,11 +264,12 @@ const landed=id=>setTimeout(()=>{const c=app.querySelector(`.table [data-id="${i
 function stamp(){if(calm.matches)return;const d=document.createElement('div');d.className='stamp';d.textContent='NAH!';document.body.append(d);
  d.animate([{scale:3,rotate:'-25deg',opacity:0},{scale:.9,rotate:'-9deg',opacity:1,offset:.25},{scale:1.05,rotate:'-9deg',opacity:1,offset:.4},{scale:1,rotate:'-9deg',opacity:1,offset:.75},{scale:1.3,rotate:'-9deg',opacity:0}],{duration:800}).onfinish=()=>d.remove()}
 function render(){
+ T.fg[4]=`Secretly view the top ${G?.setup?.rules.peek||3} cards.`;
  if(!G){if(!sess)home();else app.innerHTML='<div class="home"><h2>Connecting…</h2></div>';fit();return}
  const before=snap();app.style.overflowY='';
  const sx=$('.hand')?.scrollLeft||0,me=G.players[G.me],top=`<div class="top-bar"><span>Room <b>${G.room}</b></span>${G.phase=='lobby'?'':`<span class="sub">${G.deckN} left, ${Math.round(G.bombs/G.deckN*100)||0}% boom</span>`}${btn('menu','Menu','alt')}</div>`;
  const chips=`<div class="chips">${G.players.map((p,i)=>`<div class="chip ${i==G.turn&&G.phase!='lobby'?'on':''} ${p.alive?'':'dead'} ${p.on?'':'off'}"><b>${i==G.me?'You':esc(p.name)}</b>${!p.on?'away':!p.alive?'out':G.phase=='lobby'?'in':p.n+' cards'}</div>`).join('')}</div>`;
- if(G.phase=='lobby'){app.innerHTML=top+`<div class="table"><div class="sub">Room code</div><div class="code">${G.room}</div>${btn('share','Share invite')}<div class="status">${G.players.length<2?'Waiting for players':G.players.length+' players in'}</div></div>${chips}<div class="bar">${G.me==G.host?btn('start','Deal cards','go',G.players.length<2?'disabled':''):'<div class="hint">The host deals when everyone is in</div>'}</div>`;fit();return}
+ if(G.phase=='lobby'){app.innerHTML=top+`<div class="table lobby"><div class="sub">Room code</div><div class="code">${G.room}</div>${btn('share','Share invite')}<div class="status">${G.players.length<2?'Waiting for players':G.players.length+' players in'}</div>${banner()}</div>${chips}<div class="bar">${G.me==G.host?btn('start','Deal cards','go',G.players.length<2?'disabled':''):'<div class="hint">The host deals when everyone is in</div>'}</div>`;fit();return}
  const P=G.pend,mine=G.turn==G.me&&me.alive,who=i=>i==G.me?'You':esc(G.players[i].name),cur=who(G.turn),last=G.disc.at(-1);
  const pile=`<div class="pair">${back(9,'deck',G.phase=='turn'&&mine?'data-a="draw" tabindex="0" role="button" aria-label="Draw a card"':'')}${last?card(last,'',`data-a="zoom:${last.id}"`):''}</div>`;
  let table='',bar='',hand=true,act='sel',sel=picked(),k=sel.length&&kindOf(sel),hint=sel.length?`${T[sel.at(-1).k][0]}: ${T[sel.at(-1).k][4]}`:esc(G.log[0]);
@@ -256,19 +281,31 @@ function render(){
  if(G.phase=='give'){if(P.target==G.me){table=status(`${cur} wants a card. Tap one to give.`);act='give'}else table=pile+status(`${who(P.target)} ${P.target==G.me?'are':'is'} choosing a card`)}
  if(G.phase=='pick'){table=mine?status(`Take one from ${who(P.target)}`)+`<div class="grid">${Array.from({length:G.players[P.target].n},(_,i)=>back(i+3,'',`data-a="grab:${i}" tabindex="0" role="button"`)).join('')}</div>`:pile+status(`${cur} is stealing from ${who(P.target)}`)}
  if(G.phase=='boom'){if(mine){table=`<div class="status">Feline! Hide it in the deck</div><div class="pair">${card(G.drawn)}</div>`+placer();hand=false;bar=btn('hide','Hide it here','go')}else table=`<div class="pair">${card(G.drawn)}</div>`+status(`${cur} is unstrapping a Feline`)}
- if(G.phase=='end'){const w=G.players.findIndex(p=>p.alive);table=`<div class="pair">${card({k:'ub',i:1,s:77})}</div><h1>${w==G.me?'You win':who(w)+' wins'}</h1>`;hand=false;bar=(G.me==G.host?btn('start','Play again','go'):'<div class="hint">Waiting for the host</div>')+btn('quit','Leave','alt')}
+ if(G.phase=='end'){const w=G.players.findIndex(p=>p.alive);table=`<div class="pair">${card({k:'ub',i:1,s:77})}</div><h1>${w==G.me?'You win':who(w)+' wins'}</h1>`;hand=false;bar=(G.me==G.host?btn('start','Play again','go')+btn('lab:open','Setup'):'<div class="hint">Waiting for the host</div>')+btn('quit','Leave','alt')}
  // The button row always keeps its height, so the table and hand never jump
  if(!bar)bar=`<div class="hint">${!me.alive?'You’re out. Enjoy the show.':G.phase=='nah'?'Hold on…':G.phase=='give'&&P.target==G.me?'Your pick':G.phase=='pick'&&mine?'Tap a face-down card':`Waiting for ${cur}`}</div>`;
  const cards=[...G.hand].sort((a,b)=>ORDER.indexOf(a.k)-ORDER.indexOf(b.k));
  app.innerHTML=`<div class="head">${top}${chips}</div><div class="table">${table}</div>`+(hand?`<div class="hint">${hint}</div><div class="hand">${cards.map(c=>card(c,U.sel.includes(c.id)?'sel':'',`data-a="${act}:${c.id}"`)).join('')||'<div class="hint">No cards</div>'}</div>`:'')+`<div class="bar">${bar}</div>`;
  fit();const h=$('.hand');if(h)h.scrollLeft=sx;glide(before);timers();
  app.querySelectorAll('.hand .card.sel').forEach((c,i)=>anim(c,[{rotate:'-1.6deg'},{rotate:'1.6deg'}],{duration:900,delay:i*120,direction:'alternate',iterations:Infinity,easing:'ease-in-out'}))}
-function burst(n){const cv=$('#boomfx'),g=cv.getContext('2d');cv.width=innerWidth;cv.height=innerHeight;const ps=[...Array(n)].map(()=>{const a=Math.random()*7,v=2+Math.random()*11;return[cv.width/2,cv.height*.4,Math.cos(a)*v,Math.sin(a)*v-4,2+rnd(7),['#ffd23a','#ff6a13','#c1170c','#eee'][rnd(4)]]});let f=0;
- (function tick(){g.clearRect(0,0,cv.width,cv.height);if(++f>80)return;g.globalAlpha=1-f/80;for(const p of ps){p[0]+=p[2];p[1]+=p[3];p[3]+=.28;g.fillStyle=p[5];g.fillRect(p[0],p[1],p[4],p[4])}requestAnimationFrame(tick)})()}
+// One canvas draws every spark, ring and ember. It only runs while something is on screen.
+const FX=[],MAXFX=260;let fxOn=false,fxLast=0;
+function fxAdd(p){if(calm.matches)return;if(FX.length>=MAXFX)FX.shift();FX.push({t:0,vx:0,vy:0,g:0,...p});if(!fxOn){fxOn=true;fxLast=performance.now();requestAnimationFrame(fxTick)}}
+function fxTick(now){const cv=$('#boomfx'),g=cv.getContext('2d'),dt=clamp((now-fxLast)/16.7,0,3);fxLast=now;
+ if(cv.width!=innerWidth||cv.height!=innerHeight){cv.width=innerWidth;cv.height=innerHeight}
+ g.clearRect(0,0,cv.width,cv.height);
+ for(let i=FX.length-1;i>=0;i--){const p=FX[i];p.t+=dt*16.7;const k=p.t/p.life;if(k>=1){FX.splice(i,1);continue}
+  p.vy+=p.g*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;g.globalAlpha=1-k*k;
+  if(p.ring){g.strokeStyle=p.col;g.lineWidth=4*(1-k)+1;g.beginPath();g.arc(p.x,p.y,p.size/2*(1-(1-k)**3),0,6.284);g.stroke()}
+  else{g.fillStyle=p.col;const z=p.size*(1-k*.7);g.fillRect(p.x-z/2,p.y-z/2,z,z)}}
+ g.globalAlpha=1;if(FX.length)requestAnimationFrame(fxTick);else{fxOn=false;g.clearRect(0,0,cv.width,cv.height)}}
+const ring=(x,y,col,to=90)=>fxAdd({x,y,col,size:to,ring:true,life:430});
+const sparks=(x,y,col,n=12,far=60)=>{for(let i=0;i<n;i++){const a=i/n*6.283+Math.random()*.5,v=far/16*(.5+Math.random());fxAdd({x,y,col:i%3?col:'#ffe38a',size:3+rnd(6),vx:Math.cos(a)*v,vy:Math.sin(a)*v,g:.22,life:450+rnd(300)})}};
+function burst(n){for(let i=0;i<n;i++){const a=Math.random()*7,v=2+Math.random()*11;fxAdd({x:innerWidth/2,y:innerHeight*.4,col:['#ffd23a','#ff6a13','#c1170c','#eee'][rnd(4)],size:3+rnd(8),vx:Math.cos(a)*v,vy:Math.sin(a)*v-4,g:.28,life:1300})}}
 // A screen opened from another one sets backTo, so closing it returns there
 let backTo=null;const dismiss=()=>backTo?backTo():close_();
 const showGuide=(top=0)=>{modal(`<h2>Tap a card to read it</h2><div class="grid">${ORDER.map((k,i)=>card({k,i:1,s:i*997+3},'',`data-a="info:${k}"`)).join('')}</div>`);ov.scrollTop=top};
-const modal=h=>{backTo=null;ov.innerHTML=h+btn('close','Close','alt');ov.style.display='flex';ov.scrollTop=0;fitOverlay();anim(ov,[{opacity:0},{opacity:1}],{duration:160})},close_=()=>{ov.style.display='none'};
+const modal=h=>{backTo=null;ov.className='';ov.innerHTML=h+btn('close','Close','alt');ov.style.display='flex';ov.scrollTop=0;fitOverlay();anim(ov,[{opacity:0},{opacity:1}],{duration:160})},close_=()=>{ov.style.display='none'};
 function play(){const f=U.form,k=kindOf(picked());if(!k)return;
  if(['hm','pair','trio'].includes(k)&&f.target==null){const o=G.players.map((p,i)=>i!=G.me&&p.alive&&(p.n||k=='trio')?btn('tg:'+i,esc(p.name)):'').join('');return modal(`<h2>Pick a victim</h2><div class="list">${o}</div>`)}
  if(k=='trio'&&!f.want)return modal(`<h2>Demand which card?</h2><div class="list">${ORDER.filter(k=>k!='df').map(k=>btn('want:'+k,T[k][0])).join('')}</div>`);
@@ -302,7 +339,7 @@ document.addEventListener('click',e=>{if(held){held=false;return}const el=e.targ
  else if(a=='guide')showGuide();
  else if(a=='log')modal('<h2>What happened</h2>'+G.log.map(s=>`<div>${esc(s)}</div>`).join(''));
  else if(a=='menu'){const away=G&&G.me==G.host&&!['lobby','end'].includes(G.phase)?G.players.map((p,i)=>p.alive&&!p.on?btn('kick:'+i,'Remove '+esc(p.name),'go'):'').join(''):'';
-  modal(`<h2>Menu</h2><div class="list">${away}${btn('guide','Card guide')}${btn('sets','Games & expansions')}${G?btn('disc','Discard pile')+btn('log','History'):''}${btn('up','Add card art','alt')}${Object.keys(art).length?btn('wipe','Delete saved art','alt'):''}${G||sess?btn('quit','Leave room','alt'):''}</div>`)}});
+  modal(`<h2>Menu</h2><div class="list">${away}${btn('guide','Card guide')}${btn('sets','Games and decks')}${G?btn('disc','Discard pile')+btn('log','History'):''}${btn('up','Add card art','alt')}${Object.keys(art).length?btn('wipe','Delete saved art','alt'):''}${G||sess?btn('quit','Leave room','alt'):''}</div>`)}});
 // Hold a card to read it
 const endHold=()=>clearTimeout(hold);
 document.addEventListener('pointerdown',e=>{held=false;const a=e.target.closest('.hand .card')?.dataset.a;if(!a)return;const id=+a.split(':')[1];hold=setTimeout(()=>{held=true;const c=G.hand.find(c=>c.id==id);if(c)zoom(c)},450)});
@@ -310,7 +347,7 @@ for(const n of['pointerup','pointercancel','scroll'])document.addEventListener(n
 document.addEventListener('contextmenu',e=>{if(e.target.tagName!='INPUT')e.preventDefault()});
 document.addEventListener('selectstart',e=>{if(e.target.tagName!='INPUT')e.preventDefault()});
 document.addEventListener('dragstart',e=>e.preventDefault());
-addEventListener('keydown',e=>{if(e.key=='Escape')return dismiss();if(e.target.tagName=='INPUT'){if(e.key=='Enter'&&e.target.id=='code')$('[data-a=join]').click();return}
+addEventListener('keydown',e=>{if(e.key=='Escape')return dismiss();if(e.target.tagName=='INPUT'){if(e.key=='Enter'&&e.target.id=='code')$('[data-a=join]').click();if(e.key=='Enter'&&e.target.id=='savename')$('[data-a="lab:save"]').click();return}
  const k=e.key.toLowerCase();if($('.track')&&ov.style.display!='flex'&&k.startsWith('arrow')){e.preventDefault();return setSpot(U.pos+(k=='arrowleft'||k=='arrowup'?-1:1))}if(k=='n'&&canNah())send({t:'nah',pend:G.pend.id,nahs:G.pend.nahs});
  if((k=='enter'||k==' ')&&e.target.matches('.card[data-a]')){e.preventDefault();e.target.click()}});
 // Nah fires on press, not release
@@ -321,14 +358,140 @@ const BASE={og:['Detonating Felines','56 cards','#b3200f','The original. Draw a 
 undead:['Undead Felines','61 cards','#3f6b3a','Dead cats, still holding grudges.','Coming soon','M12 2a9 9 0 0 0-5 16v4h10v-4a9 9 0 0 0-5-16zM8 9a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm8 0a2 2 0 1 1 0 4 2 2 0 0 1 0-4z'],
 heaven:['Heaven vs Hell','55 cards','#6b3fa0','Halos against horns. Pick your side.','Coming soon','M12 1c10 0 10 5 0 5S2 1 12 1zM4 9l5 4h6l5-4-1 10-7 4-7-4z']};
 const EXP={carpenter:['Carpenter Felines','20 cards','#8a5a36','Hard hats, sharp claws, no permits.','Coming soon','M3 5l5-3 8 2 5 5-3 2-3-3-2 2 9 10-3 3-9-11-2 1z'],
-nude:['Nude Felines','15 cards','#b0607a','Hairless cats. Nothing left to the imagination.','Coming soon',T.cc[3]],
-hammer:['Hammer Smashed Felines','Card count to be announced','#a8861a','These cats had a few too many.','Coming soon','M3 3h18L13 12v8h5v2H6v-2h5v-8z']};
-const box=(id,a='',cls='')=>{const t=BASE[id]||EXP[id],w=wear(id.length*97+id.charCodeAt(0));return`<div class="card ${cls}" ${a?`data-a="${a}" tabindex="0" role="button"`:''}><div class="face" style="--c:${t[2]};${w.clip}"><div class="top"><h3 class="nm">${t[0]}</h3></div><div class="art"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="${t[5]}"/></svg>${img('box_'+id)}</div><div class="haz"></div><div class="tag">${t[3]}<i>${t[1]}. ${t[4]}.</i></div>${w.marks}</div></div>`};
-const showSets=()=>modal(`<h2>Base games</h2><div class="sets">${Object.keys(BASE).map(k=>box(k,'set:'+k)).join('')}</div><h2>Expansions</h2><div class="sets">${Object.keys(EXP).map(k=>box(k,'exp:'+k)).join('')}</div>`);
-document.addEventListener('click',e=>{const a=e.target.closest('[data-a]')?.dataset.a||'',[c,id]=a.split(':');
- if(a=='sets')showSets();
- if(c=='set')modal(`${box(id,'','big')}<h2>Expansions for ${BASE[id][0]}</h2><div class="sets">${Object.keys(EXP).map(k=>box(k,`exp:${k}`)).join('')}</div>`+btn('sets','All games','alt'));
- if(c=='exp')modal(box(id,'','big')+'<p>Works with each base game. Not available yet.</p>'+btn('sets','All games','alt'))});
+nude:['Nude Felines','20 cards','#b0607a','Hairless cats. Nothing left to the imagination.','Coming soon',T.cc[3]],
+hammer:['Hammer Smashed Felines','20 cards','#a8861a','These cats had a few too many.','Coming soon','M3 3h18L13 12v8h5v2H6v-2h5v-8z']};
+const box=(id,a='',cls='')=>{const t=BASE[id]||EXP[id],w=wear(id.length*97+id.charCodeAt(0));return`<div class="card ${cls}" ${a?`data-a="${a}" tabindex="0" role="button"`:''}><div class="face" style="--c:${t[2]};${w.clip}"><div class="top"><h3 class="nm">${t[0]}</h3></div><div class="art"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="${t[5]}"/></svg>${img('box_'+id)}</div><div class="haz"></div><div class="tag">${t[3]}<i>${t[1]}.</i></div>${w.marks}</div></div>`};
+// ===== Games, expansions and presets =====
+// To ship a new game or expansion, list its card counts here (and add the card rules to worker.js)
+const STOCK=Object.fromEntries(Object.keys(T).map(k=>[k,T[k][1]]));
+const GAME_CARDS={og:STOCK,undead:{},heaven:{}};
+const EXP_CARDS={carpenter:{},nude:{},hammer:{}};
+const FITS={carpenter:['og','undead','heaven'],nude:['og','undead','heaven'],hammer:['og','undead','heaven']};
+const built=id=>Object.keys(GAME_CARDS[id]||EXP_CARDS[id]).length>0;
+const add=(r,k,n)=>r.counts[k]=(r.counts[k]||0)+n;
+const scale=(r,f)=>{for(const k in r.counts)if(k!='df'&&r.counts[k])r.counts[k]=Math.max(1,Math.round(r.counts[k]*f))};
+// Applied in this order: size changes first, then extra cards, then cuts. "no" lists presets that cannot be combined.
+const PRESETS=[
+ {id:'quick',g:'Shorter',n:'Quickie',c:'#2867a8',d:'About 40% fewer cards and 4-card hands.',no:['marathon'],f:r=>{scale(r,.6);r.hand=4}},
+ {id:'marathon',g:'Longer',n:'Marathon',plus:1,c:'#5a7d1e',d:'Half again as many of every card except Felines.',no:['quick'],f:r=>scale(r,1.5)},
+ {id:'allin',g:'Chaos',n:'ALL IN',c:'#b3200f',d:'Every Feline from your games goes in. None are set aside, however few players.',f:r=>r.bombs='all'},
+ {id:'minefield',g:'Harder',n:'Minefield',plus:1,c:'#d2601a',d:'Two extra Felines in the deck.',f:r=>r.extra+=2},
+ {id:'cats',g:'Extra cards',n:'Cat Hoarder',plus:1,c:'#8a5a36',d:'Two more of every cat card.',f:r=>CAT.forEach(k=>add(r,k,2))},
+ {id:'war',g:'Extra cards',n:'Turf War',plus:1,c:'#c4452f',d:'Three more Hurt and two more Pass.',f:r=>{add(r,'h',3);add(r,'p',2)}},
+ {id:'nahs',g:'Extra cards',n:'Nah Nation',plus:1,c:'#6b3fa0',d:'Four more Nah.',f:r=>add(r,'n',4)},
+ {id:'grabby',g:'Extra cards',n:'Sticky Fingers',plus:1,c:'#b03a6b',d:'Three more Help Me and one more of every cat.',f:r=>{add(r,'hm',3);CAT.forEach(k=>add(r,k,1))}},
+ {id:'crystal',g:'Easier',n:'Crystal Ball',plus:1,c:'#1f7f86',d:'Three more Future Gaze, and each one shows 5 cards.',f:r=>{add(r,'fg',3);r.peek=5}},
+ {id:'soft',g:'Easier',n:'Soft Landing',plus:1,c:'#2d7d46',d:'Everyone starts with 2 Unstraps.',no:['bare'],f:r=>r.ub=2},
+ {id:'slow',g:'Easier',n:'Slow Burn',c:'#4b6072',d:'4 seconds to Nah.',no:['twitch'],f:r=>r.nahMs=4000},
+ {id:'spares',g:'Easier',n:'All Unstraps In',c:'#3f8f5a',d:'Every leftover Unstrap goes in the draw pile. None are removed.',no:['fuse'],f:r=>r.spare=20},
+ {id:'bare',g:'Harder',n:'Bare Hands',c:'#55524d',d:'Nobody starts with an Unstrap. Find one in the deck.',no:['soft'],f:r=>r.ub=0},
+ {id:'fuse',g:'Harder',n:'Short Fuse',c:'#a8861a',d:'Only 1 spare Unstrap in the draw pile.',no:['spares'],f:r=>r.spare=1},
+ {id:'twitch',g:'Harder',n:'Twitch Nah',c:'#7a1fa0',d:'Only 1.5 seconds to Nah.',no:['slow'],f:r=>r.nahMs=1500}];
+const RULES=[['hand','Cards besides Unstraps',3,10,1],['ub','Starting Unstraps',0,3,1],['extra','Extra Felines',0,10,1],['peek','Future Gaze depth',1,5,1],['spare','Spare Unstraps in draw pile',0,10,1],['nahMs','Nah seconds',1500,6000,500]];
+const STD=()=>({games:['og'],exps:[],presets:[],custom:{counts:{}}});
+const tidy=c=>{const s=STD();if(!c||typeof c!='object')return s;const keep=(a,o)=>Array.isArray(a)?[...new Set(a.filter(x=>Object.hasOwn(o,x)))]:[];
+ const games=keep(c.games,BASE);return{games:games.length?games:['og'],exps:keep(c.exps,EXP),presets:(Array.isArray(c.presets)?c.presets:[]).filter(id=>PRESETS.some(p=>p.id==id)),custom:{...c.custom,counts:{...c.custom?.counts}}}};
+const readJSON=(k,d)=>{try{return JSON.parse(ls.get(k))??d}catch{return d}};
+const myCfg=()=>tidy(readJSON('df-setup',null));
+const mySaves=()=>{const a=readJSON('df-saves',[]);return Array.isArray(a)?a.filter(x=>x&&typeof x.name=='string'):[]};
+const fits=(id,c)=>FITS[id].some(g=>c.games.includes(g));
+// Turns a setup into the numbers the server deals from
+function resolve(c){
+ const counts=Object.fromEntries(Object.keys(T).map(k=>[k,0]));
+ const pour=m=>{for(const k in m)counts[k]+=m[k]};
+ c.games.forEach(id=>pour(GAME_CARDS[id]));
+ const fallback=!c.games.some(built);if(fallback)pour(STOCK);
+ c.exps.filter(id=>fits(id,c)).forEach(id=>pour(EXP_CARDS[id]));
+ const r={counts,hand:5,ub:1,bombs:'auto',extra:0,nahMs:2000,peek:3,spare:2};
+ PRESETS.filter(p=>c.presets.includes(p.id)).forEach(p=>p.f(r));
+ for(const[k,,lo,hi]of RULES)if(Number.isFinite(c.custom[k]))r[k]=clamp(c.custom[k],lo,hi);
+ if(c.custom.bombs)r.bombs=c.custom.bombs;
+ for(const k in c.custom.counts)if(k in r.counts)r.counts[k]=c.custom.counts[k];
+ for(const k in r.counts)r.counts[k]=clamp(r.counts[k],0,20);
+ r.extra=clamp(r.extra,0,10);
+ return{rules:r,fallback}}
+// Comparing numbers, not button clicks: this is what lets Custom and Presets agree with each other
+const flat=r=>{const o={bombs:r.bombs=='all'?1:0};for(const[k]of RULES)o[k]=r[k];for(const k in r.counts)o['c:'+k]=r.counts[k];return o};
+const valsOf=(c,ids,custom={counts:{}})=>flat(resolve({...c,presets:ids,custom}).rules);
+const effect=(c,id)=>{const b=valsOf(c,[]),t=valsOf(c,[id]);return Object.keys(b).filter(k=>t[k]!=b[k]).map(k=>({k,to:t[k],dir:Math.sign(t[k]-b[k])}))};
+const meets=(v,e)=>e.length>0&&e.every(x=>x.dir*(v[x.k]-x.to)>=0);
+// Lit presets are the ones you picked, plus any your own changes add up to
+function lit(c){const cur=valsOf(c,c.presets,c.custom),picked=valsOf(c,c.presets);
+ return PRESETS.filter(p=>{if(c.presets.includes(p.id))return true;const e=effect(c,p.id);return meets(cur,e)&&!meets(picked,e)}).map(p=>p.id)}
+// Stores only the values that differ from what the picked presets already give
+function keepOnly(c,vals){const from=valsOf(c,c.presets),custom={counts:{}};
+ for(const k in vals){if(vals[k]==from[k])continue;if(k.startsWith('c:'))custom.counts[k.slice(2)]=vals[k];else if(k=='bombs')custom.bombs=vals[k]?'all':'auto';else custom[k]=vals[k]}
+ c.custom=custom}
+// Changing a value by hand drops any preset you have gone back on. Going further than a preset counts as extra.
+function setValue(c,key,to){const vals=valsOf(c,c.presets,c.custom),want=valsOf(c,c.presets)[key];vals[key]=to;
+ c.presets=c.presets.filter(id=>!effect(c,id).some(x=>x.k==key&&x.dir*(to-want)<0));keepOnly(c,vals)}
+function togglePreset(c,id){const on=lit(c).includes(id),P=PRESETS.find(x=>x.id==id),vals=valsOf(c,c.presets,c.custom),base=valsOf(c,[]),e=effect(c,id);
+ const clash=on?[]:c.presets.filter(x=>P.no?.includes(x)),before=valsOf(c,c.presets);
+ // Hand-made changes survive, except where they would hide the preset or keep it lit after removal
+ const own=Object.keys(vals).filter(k=>vals[k]!=before[k]);
+ c.presets=on?c.presets.filter(x=>x!=id):[...c.presets.filter(x=>!clash.includes(x)),id];
+ const now=valsOf(c,c.presets),next={...now};
+ for(const k of own){const x=e.find(y=>y.k==k);if(!x||(!on&&x.dir*(vals[k]-now[k])>0))next[k]=vals[k]}
+ if(on)for(const x of e)if(x.dir*(next[x.k]-x.to)>=0)next[x.k]=base[x.k];
+ keepOnly(c,next);return{on,clash}}
+// What the Custom tab says under each value
+function why(c,key){const base=valsOf(c,[])[key],cur=valsOf(c,c.presets,c.custom)[key];if(cur==base)return'';
+ const on=lit(c).filter(id=>effect(c,id).some(x=>x.k==key&&x.dir==Math.sign(cur-base)));
+ const show=v=>key=='nahMs'?v/1000:key=='bombs'?(v?'all':'one fewer than players'):v;
+ if(!on.length)return`Normally ${show(base)}`;
+ const picked=on.filter(id=>c.presets.includes(id)),want=picked.length?valsOf(c,c.presets)[key]:effect(c,on[0]).find(x=>x.k==key).to;
+ const over=Math.round((cur-want)*10)/10,extra=over&&Math.sign(over)==Math.sign(cur-base)&&!(key=='spare'&&cur>10)?`, ${over>0?'+':'−'}${Math.abs(show(over))} extra`:'';
+ return on.map(id=>PRESETS.find(p=>p.id==id).n).join(' and ')+extra}
+const roomCfg=()=>G?.setup?tidy(G.setup.meta):!G||G.me==G.host?myCfg():STD();
+const canEdit=()=>!G||(G.me==G.host&&['lobby','end'].includes(G.phase));
+const gameNames=c=>c.games.map(g=>BASE[g][0]).join(' × ');
+const modNames=c=>{const on=lit(c),a=[...c.exps.filter(e=>fits(e,c)).map(e=>EXP[e][0]),...PRESETS.filter(p=>on.includes(p.id)).map(p=>p.n+(p.plus?' PLUS':''))];
+ if(Object.keys(c.custom).some(k=>k!='counts')||Object.keys(c.custom.counts).length)a.push('Custom tweaks');return a.length?a.join(', '):'Classic rules'};
+const banner=()=>{const c=roomCfg();return`<button class="mode" data-a="lab:open"><span class="fan">${c.games.map(g=>`<u style="--c:${BASE[g][2]}"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="${BASE[g][5]}"/></svg></u>`).join('')}</span><span class="what"><small>Games &amp; decks</small><b>${esc(gameNames(c))}</b><i>${esc(modNames(c))}</i></span><em>${canEdit()?'Change':'View'} ›</em></button>`};
+const pushSetup=c=>{if(G&&canEdit())send({t:'setup',setup:{rules:resolve(c).rules,meta:c}})};
+let LAB=null,emberT=0;
+const labCfg=()=>canEdit()?LAB.cfg:roomCfg();
+const labOpen=()=>LAB&&ov.style.display=='flex'&&ov.classList.contains('lab');
+function openLab(){LAB={tab:LAB?.tab||'games',cfg:G?roomCfg():myCfg(),n:clamp(G?.players.length||LAB?.n||3,2,5)};backTo=null;ov.className='lab';ov.style.display='flex';drawLab(true);anim(ov,[{opacity:0},{opacity:1}],{duration:180})}
+function commit(c,fx){if(!canEdit())return;LAB.cfg=tidy(c);ls.set('df-setup',JSON.stringify(LAB.cfg));pushSetup(LAB.cfg);drawLab();const b=!G&&app.querySelector('.mode');if(b)b.outerHTML=banner();fx?.()}
+const step=(a,val,label,note,ro)=>`<div class="step ${note?'changed':''}"><span>${label}${note?`<small>${note}</small>`:''}</span><button class="alt" data-a="lab:${a}:-1" ${ro} aria-label="Less ${label}">&minus;</button><b>${val}</b><button class="alt" data-a="lab:${a}:1" ${ro} aria-label="More ${label}">+</button></div>`;
+function labBody(c,r,fallback,ro){
+ if(LAB.tab=='games'){const shelf=(ids,exp)=>`<div class="shelf">${Object.keys(ids).map(id=>{const on=(exp?c.exps:c.games).includes(id),off=exp&&!fits(id,c);
+   return`<div class="slot ${on&&!off?'on':''} ${off?'na':''}" style="--c:${ids[id][2]}" data-slot="${id}">${box(id,`lab:${exp?'exp':'only'}:${id}`)}<span class="flag">${built(id)?'Ready':'Coming soon'}</span>${exp?`<button class="alt" data-a="lab:exp:${id}" ${ro||(off?'disabled':'')}>${on?'Remove':'Add'}</button>`:`<button class="alt" data-a="lab:mix:${id}" ${ro}>${on?(c.games.length>1?'Remove':'Playing'):'Mix in'}</button>`}</div>`}).join('')}</div>`;
+  return`${fallback?`<p class="note">${esc(gameNames(c))} has no cards yet, so this deals the Detonating Felines deck for now.</p>`:''}<h3>Games <small>tap a box to switch, or Mix in to combine</small></h3>${shelf(BASE)}<h3>Expansions <small>add as many as you like</small></h3>${shelf(EXP,1)}<p class="note">Coming soon sets can be picked now. They add no cards until they are released.</p>`}
+ if(LAB.tab=='presets'){const on=lit(c),plain=!on.length&&!Object.keys(c.custom.counts).length&&Object.keys(c.custom).length<2;const groups=['Chaos','Easier','Harder','Shorter','Longer','Extra cards'];
+  return`<div class="tiles"><button class="tile ${plain?'on':''}" style="--c:#6b7062" data-a="lab:classic" ${ro}><b>Classic</b><span>Back to the normal rules.</span></button></div><p class="note">Presets stack. Picking one turns off any that clash with it. PLUS adds extra copies of cards.</p>`+groups.map(g=>`<h3>${g}</h3><div class="tiles">${PRESETS.filter(p=>p.g==g).map(p=>`<button class="tile ${on.includes(p.id)?'on':''}" style="--c:${p.c}" data-a="lab:preset:${p.id}" aria-pressed="${on.includes(p.id)}" ${ro}><b>${p.n}${p.plus?' <em>PLUS</em>':''}</b><span>${p.d}</span></button>`).join('')}</div>`).join('')}
+ if(LAB.tab=='custom'){return`<p class="note">Anything different from the normal rules is highlighted, with the preset behind it.</p><h3>Rules</h3><div class="steps">${RULES.map(([k,l])=>step('rule:'+k,k=='nahMs'?r[k]/1000:k=='spare'&&r[k]>10?'All':r[k],l,why(c,k),ro)).join('')}</div><button class="alt wideb ${why(c,'bombs')?'changed':''}" data-a="lab:bombs" ${ro}>Felines: ${r.bombs=='all'?'all of them':'one fewer than players'}${why(c,'bombs')?` (${why(c,'bombs')})`:''}</button><h3>Cards in the box</h3><div class="steps">${ORDER.filter(k=>k!='ub'||r.spare>10).map(k=>step('card:'+k,r.counts[k],T[k][0],why(c,'c:'+k),ro)).join('')}</div><p class="note">The Feline count applies when all of them are in. Otherwise there is one fewer than players, plus any extras.</p><button class="alt wideb" data-a="lab:reset" ${ro}>Reset to normal</button>`}
+ const saves=mySaves();return`<h3>Save this setup</h3><div class="saver"><input id="savename" maxlength="24" placeholder="Name it" aria-label="Setup name"><button data-a="lab:save">Save</button></div><h3>My setups</h3>${saves.length?saves.map((x,i)=>{const k=tidy(x.cfg);return`<div class="saved"><span><b>${esc(x.name)}</b><small>${esc(gameNames(k))}. ${esc(modNames(k))}</small></span><button data-a="lab:load:${i}" ${ro}>Load</button><button class="alt" data-a="lab:del:${i}">Delete</button></div>`}).join(''):'<p class="note">Nothing saved yet.</p>'}<p class="note">Setups are kept on this device.</p>`}
+function drawLab(enter){
+ const c=labCfg(),{rules,fallback}=resolve(c),ro=canEdit()?'':'disabled',top=ov.querySelector('.lab-body')?.scrollTop||0,name=$('#savename')?.value;
+ ov.innerHTML=`<div class="lab-head"><h2>Games and decks</h2><button class="go" data-a="close">Done</button></div><div class="tabs">${[['games','Games'],['presets','Presets'],['custom','Custom'],['saves','Saved']].map(([k,l])=>`<button class="${LAB.tab==k?'':'alt'}" data-a="lab:tab:${k}">${l}</button>`).join('')}</div><div class="lab-body">${ro?'<p class="note">Only the host can change the setup, between games. You can still save it.</p>':''}${labBody(c,rules,fallback,ro)}</div>`;
+ const body=ov.querySelector('.lab-body');body.scrollTop=enter?0:top;if(name&&$('#savename'))$('#savename').value=name;
+ fitOverlay();
+ if(enter)body.querySelectorAll('.slot,.tile,.step,.saved').forEach((el,i)=>anim(el,[{opacity:0,transform:'translateY(22px) scale(.94)'},{opacity:1,transform:'none'}],{duration:300,delay:Math.min(i,14)*28,fill:'backwards',easing:'cubic-bezier(.2,.9,.3,1.2)'}));
+ clearInterval(emberT);if(lit(c).includes('allin')&&!calm.matches)emberT=setInterval(()=>{if(!labOpen()||document.hidden)return clearInterval(emberT);fxAdd({x:Math.random()*innerWidth,y:innerHeight-6,col:['#ff6a13','#ffd23a','#c1170c'][rnd(3)],size:3+rnd(5),vx:Math.random()-.5,vy:-1-Math.random()*2.5,life:1600+rnd(900)})},90)}
+const pop=(sel,col,flip)=>{const el=ov.querySelector(sel);if(!el)return;const r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;ring(x,y,col,r.width*1.4);sparks(x,y,col,16,Math.min(90,r.width*.6));
+ anim(flip?el.querySelector('.card'):el,flip?[{transform:'perspective(700px) rotateY(0)'},{transform:'perspective(700px) rotateY(180deg) scale(1.12)'},{transform:'perspective(700px) rotateY(360deg)'}]:[{transform:'scale(.92)'},{transform:'scale(1.05)'},{transform:'none'}],{duration:flip?550:300})};
+document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el||el.disabled)return;const[p,a,v,d]=el.dataset.a.split(':');
+ if(p=='sets')return openLab();
+ if(p!='lab')return;
+ if(a=='open')return openLab();
+ if(!LAB)return;
+ const c=tidy(JSON.parse(JSON.stringify(labCfg())));
+ if(a=='tab'){LAB.tab=v;return drawLab(true)}
+ if(a=='only'){c.games=[v];commit(c,()=>pop(`[data-slot=${v}]`,BASE[v][2],true))}
+ else if(a=='mix'){const on=c.games.includes(v);if(on&&c.games.length==1)return toast('Keep at least one game');c.games=on?c.games.filter(x=>x!=v):[...c.games,v];commit(c,()=>pop(`[data-slot=${v}]`,BASE[v][2],!on))}
+ else if(a=='exp'){if(!fits(v,c))return;const on=c.exps.includes(v);c.exps=on?c.exps.filter(x=>x!=v):[...c.exps,v];commit(c,()=>pop(`[data-slot=${v}]`,EXP[v][2],!on))}
+ else if(a=='classic'||a=='reset'){c.presets=[];c.custom={counts:{}};commit(c)}
+ else if(a=='preset'){const P=PRESETS.find(x=>x.id==v),{on,clash}=togglePreset(c,v);
+  commit(c,()=>{if(on)return;pop(`[data-a="lab:preset:${v}"]`,P.c);if(v=='allin'){burst(110);anim(ov,[0,-10,9,-6,4,0].map(x=>({translate:`${x}px 0`})),{duration:420})}});
+  if(clash.length)toast(`${P.n} turns off ${clash.map(id=>PRESETS.find(x=>x.id==id).n).join(' and ')}`)}
+ else if(a=='rule'){const[,,lo,hi,by]=RULES.find(x=>x[0]==v),now=resolve(c).rules[v];setValue(c,v,now>hi?(+d<0?hi:now):clamp(now+(+d)*by,lo,hi));commit(c)}
+ else if(a=='card'){setValue(c,'c:'+v,clamp(resolve(c).rules.counts[v]+(+d),0,20));commit(c)}
+ else if(a=='bombs'){setValue(c,'bombs',resolve(c).rules.bombs=='all'?0:1);commit(c)}
+ else if(a=='save'){const name=$('#savename').value.trim();if(!name)return toast('Give it a name first');const list=mySaves().filter(x=>x.name!=name);list.unshift({name,cfg:c});ls.set('df-saves',JSON.stringify(list.slice(0,20)));if(mySaves()[0]?.name!=name)return toast('This browser would not save it');$('#savename').value='';drawLab();pop('.saved','#e9b824');toast('Saved')}
+ else if(a=='load'){const x=mySaves()[+v];if(x){commit(tidy(x.cfg));pop('.lab-body','#e9b824');toast('Loaded '+x.name)}}
+ else if(a=='del'){const list=mySaves();list.splice(+v,1);ls.set('df-saves',JSON.stringify(list));drawLab()}});
 // Card art is saved in IndexedDB, so it survives reloads and every screen reads the saved copy
 const NAMES=['back',...Object.keys({...BASE,...EXP}).map(k=>'box_'+k),...Object.keys(T).flatMap(k=>CAT.includes(k)?[k+1]:Array.from({length:T[k][1]},(_,i)=>(k=='df'?'df':k)+(i+1)))];
 const artName=file=>{const n=file.toLowerCase().replace(/\.\w+$/,'').replace(/\s*\(\d+\)$/,'').replace(/\.png$/,'').trim().replace(/^d(?=[1-4]$)/,'df');return CAT.includes(n)?n+1:n};
